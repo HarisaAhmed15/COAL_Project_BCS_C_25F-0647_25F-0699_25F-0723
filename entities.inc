@@ -12,6 +12,7 @@
 ;   Result: enemy_table initialized, mush_active = 0
 ; -----------------------------------------------------------------------------
 InitEnemies:
+    ; Reset enemy data before the level starts.
     push ax
     push bx
     push cx
@@ -78,6 +79,7 @@ InitEnemies:
 ;   Result: Tile becomes TILE_SKY; score & coins updated
 ; -----------------------------------------------------------------------------
 CollectMapCoin:
+    ; Handle coin collection and its rewards.
     push bp
     mov  bp, sp
     push ax
@@ -131,6 +133,7 @@ CollectMapCoin:
 ;   Result: Modifies working map, awards score/coins, or spawns mushroom
 ; -----------------------------------------------------------------------------
 TriggerBlock:
+    ; Check which block Mario has hit.
     push bp
     mov  bp, sp
     push ax
@@ -172,6 +175,7 @@ TriggerBlock:
     jmp  .done
 
 .break_brick:
+    ; Only big Mario can break this brick.
     ; Super Mario destroys brick -> TILE_SKY, +50 points
     push word [bp+6]
     push word [bp+4]
@@ -204,6 +208,7 @@ TriggerBlock:
     jmp  .done
 
 .hit_q_coin:
+    ; Give Mario the coin block reward.
     ; "?" coin block -> empty block, +200 points, coins +1
     push word [bp+6]
     push word [bp+4]
@@ -239,6 +244,7 @@ TriggerBlock:
     jmp  short .done
 
 .hit_q_mush:
+    ; Create a mushroom above the block.
     ; "?" mushroom block -> empty block, spawn mushroom on top moving right
     push word [bp+6]
     push word [bp+4]
@@ -282,6 +288,7 @@ TriggerBlock:
 ;   Result: Updates score, mario_is_big, mario_health, mario_pos_y
 ; -----------------------------------------------------------------------------
 MakeSuperMario:
+    ; Upgrade Mario after collecting a mushroom.
     push ax
 
     mov  ax, 1000
@@ -326,6 +333,7 @@ MakeSuperMario:
 ;   Result: Updates mario_health, mario_is_big, mario_safe_timer, or enters STATE_DYING
 ; -----------------------------------------------------------------------------
 HurtMario:
+    ; Apply damage when an enemy touches Mario.
     push ax
 
     cmp  byte [mario_safe_timer], 0
@@ -366,6 +374,7 @@ HurtMario:
 ;   Result: Updates mush_* state
 ; -----------------------------------------------------------------------------
 UpdateMushroom:
+    ; Move the mushroom and check nearby tiles.
     push ax
     push dx
 
@@ -485,6 +494,7 @@ UpdateMushroom:
 ;   Result: Updates enemy_table and score (on shell kills)
 ; -----------------------------------------------------------------------------
 UpdateEnemies:
+    ; Update each enemy's movement and state.
     push ax
     push bx
     push cx
@@ -618,6 +628,7 @@ UpdateEnemies:
     jmp  short .apply_en_grav
 
 .en_chk_koopa_ledge:
+    ; Koopa turns back when the platform ends.
     ; Section 5.5: Walking Koopa turns around at platform edges (Goomba walks off)
     cmp  byte [si + EN_TYPE], ENT_KOOPA
     jne  .apply_en_grav
@@ -719,6 +730,7 @@ UpdateEnemies:
     jmp  .next_inner
 
 .do_ev_overlap:
+    ; Check whether the two enemies overlap.
     ; Overlap test between enemy SI and enemy DI
     mov  ax, [si + EN_X_INT]
     inc  ax
@@ -816,6 +828,7 @@ UpdateEnemies:
 ;   Result: Updates score, hero form/HP/bounce, enemy states, or triggers death
 ; -----------------------------------------------------------------------------
 ResolveEntityCollisions:
+    ; Handle contact between Mario, enemies, and mushroom.
     push ax
     push bx
     push cx
@@ -920,6 +933,7 @@ ResolveEntityCollisions:
 
 ; >> Mario landed on top of the enemy.
 .do_stomp:
+    ; Mario lands on top of the enemy.
     ; --- STOMP SUCCEEDED! ---
     push word [si + EN_X_INT]
     mov  ax, [si + EN_Y_INT]
@@ -961,6 +975,7 @@ ResolveEntityCollisions:
 
 ; >> Mario touched a still shell, so it gets kicked.
 .kick_shell:
+    ; Start the shell moving when Mario touches it.
     ; Stationary shell touched/stomped (if grace timer expired) -> kick (+400)
     cmp  byte [si + EN_TIMER], 0
     jne  .next_col
@@ -1027,6 +1042,7 @@ ResolveEntityCollisions:
 ;   Result: Renders entities into frame_buf_seg
 ; -----------------------------------------------------------------------------
 DrawEntities:
+    ; Draw visible enemies and the mushroom.
     push ax
     push bx
     push cx
@@ -1130,6 +1146,7 @@ DrawEntities:
 ;   Result: Renders Mario into frame_buf_seg
 ; -----------------------------------------------------------------------------
 DrawHero:
+    ; Choose and draw the correct Mario sprite.
     push ax
     push bx
     push dx

@@ -1,9 +1,8 @@
-; =============================================================================
+; ========================================================
 ; FILE: assets.inc
 ;
 ; PICTURES AND LETTERS. Each number is the colour of one pixel
 ; (0 = see-through). Also holds the colour list and the text font.
-; =============================================================================
 
 ; -----------------------------------------------------------------------------
 ; Custom VGA Palette Table (Indices 16..45, 30 entries x 3 bytes R,G,B 0..63)
@@ -12,6 +11,7 @@ PALETTE_START_IDX   equ 16
 PALETTE_COUNT       equ 30
 
 custom_palette:
+    ; These values set the colours used by the game.
     db 23, 37, 63   ; 16 COL_SKY
     db 50, 19,  4   ; 17 COL_BRICK
     db 26,  9,  2   ; 18 COL_BRICK_DARK
@@ -53,6 +53,7 @@ custom_palette:
 
 ; Tile 1a: Ground Top (Row 10 - lush grass cap + textured earth)
 tile_ground_top:
+    ; Each row below stores one row of the tile.
     db 21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21
     db 21,21,20,21,21,21,21,20,21,21,21,21,20,21,21,21
     db 20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20
@@ -361,6 +362,7 @@ tile_castle_door:
 
 ; Small Mario - Standing (facing right)
 spr_mario_s_stand:
+    ; Zero values leave these pixels transparent.
     db 0,0,0,0,0,31,31,31,31,31,0,0,0,0,0,0
     db 0,0,0,0,31,31,31,31,31,31,31,31,31,0,0,0
     db 0,0,0,0,33,33,33,30,30,45,30,0,0,0,0,0
@@ -511,11 +513,11 @@ spr_mushroom:
     db 0,0,0,0,45,30,30,30,30,30,30,45,0,0,0,0
     db 0,0,0,0,0,45,45,45,45,45,45,0,0,0,0,0
 
-; =============================================================================
+; =================================================================
 ; 16x32 SUPER MARIO SPRITES (512 bytes each, index 0 = transparent)
-; =============================================================================
+; =================================================================
 
-; Super Mario - Standing (16x32, facing right)
+; Super Mario Standing (16x32, facing right)
 spr_mario_l_stand:
     db 0,0,0,0,0,31,31,31,31,31,31,0,0,0,0,0
     db 0,0,0,0,31,31,31,31,31,31,31,31,0,0,0,0
@@ -550,7 +552,7 @@ spr_mario_l_stand:
     db 0,0,45,45,45,45,45,0,0,0,0,45,45,45,45,0
     db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 
-; Super Mario - Running (16x32, facing right)
+; Super Mario Running (16x32, facing right)
 spr_mario_l_run:
     db 0,0,0,0,0,31,31,31,31,31,31,0,0,0,0,0
     db 0,0,0,0,31,31,31,31,31,31,31,31,0,0,0,0
@@ -585,7 +587,7 @@ spr_mario_l_run:
     db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
     db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 
-; Super Mario - Jumping (16x32, facing right, fist up)
+; Super Mario Jumping (16x32, facing right, fist up)
 spr_mario_l_jump:
     db 0,0,0,0,0,0,0,0,0,0,0,0,30,30,30,0
     db 0,0,0,0,0,31,31,31,31,31,31,0,30,30,30,0
@@ -619,11 +621,11 @@ spr_mario_l_jump:
     db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
     db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
     db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-
-; =============================================================================
+; ===========================================================
 ; 8x8 HUD HEART ICONS (64 bytes each, index 0 = transparent)
-; =============================================================================
+; ===========================================================
 spr_heart_full:
+    ; Small icons used to show Mario's health.
     db 0,31,31,0,0,31,31,0
     db 31,34,31,31,31,31,31,31
     db 31,34,31,31,31,31,31,31
@@ -642,7 +644,6 @@ spr_heart_empty:
     db 0,0,35,0,0,35,0,0
     db 0,0,0,35,35,0,0,0
     db 0,0,0,0,0,0,0,0
-
 ; Undefine all local pixel-art aliases so they cannot collide elsewhere
 
 ; =============================================================================
@@ -650,131 +651,132 @@ spr_heart_empty:
 ; Bit 7 = leftmost pixel, Bit 0 = rightmost pixel.
 ; =============================================================================
 font_8x8:
-    ; 32 ' '
+    ; Each character is stored as an 8-by-8 bitmap.
+    ; 32 ' ' is defined
     db 00h,00h,00h,00h,00h,00h,00h,00h
-    ; 33 '!'
+    ; 33 '!' is defined
     db 18h,3Ch,3Ch,18h,18h,00h,18h,00h
-    ; 34 '"'
+    ; 34 '"' is defined
     db 66h,66h,24h,00h,00h,00h,00h,00h
-    ; 35 '#'
+    ; 35 '#' is defined
     db 6Ch,6Ch,0FEh,6Ch,0FEh,6Ch,6Ch,00h
-    ; 36 '$'
+    ; 36 '$' is defined
     db 18h,3Eh,60h,3Ch,06h,7Ch,18h,00h
-    ; 37 '%'
+    ; 37 '%' is defined
     db 62h,64h,08h,10h,26h,46h,00h,00h
-    ; 38 '&'
+    ; 38 '&' is defined
     db 38h,6Ch,38h,76h,0DCh,0CCh,76h,00h
-    ; 39 '''
+    ; 39 ''' is defined
     db 18h,18h,30h,00h,00h,00h,00h,00h
-    ; 40 '('
+    ; 40 '(' is defined
     db 0Ch,18h,30h,30h,30h,18h,0Ch,00h
-    ; 41 ')'
+    ; 41 ')' is defined
     db 30h,18h,0Ch,0Ch,0Ch,18h,30h,00h
-    ; 42 '*'
+    ; 42 '*' is defined
     db 00h,66h,3Ch,0FFh,3Ch,66h,00h,00h
-    ; 43 '+'
+    ; 43 '+' is defined
     db 00h,18h,18h,7Eh,18h,18h,00h,00h
-    ; 44 ','
+    ; 44 ',' is defined
     db 00h,00h,00h,00h,00h,18h,18h,30h
-    ; 45 '-'
+    ; 45 '-' is defined
     db 00h,00h,00h,7Eh,00h,00h,00h,00h
-    ; 46 '.'
+    ; 46 '.' is defined
     db 00h,00h,00h,00h,00h,18h,18h,00h
-    ; 47 '/'
+    ; 47 '/' is defined
     db 02h,06h,0Ch,18h,30h,60h,40h,00h
-    ; 48 '0'
+    ; 48 '0' is defined
     db 3Ch,66h,6Eh,76h,66h,66h,3Ch,00h
-    ; 49 '1'
+    ; 49 '1' is defined
     db 18h,38h,18h,18h,18h,18h,7Eh,00h
-    ; 50 '2'
+    ; 50 '2' is defined
     db 3Ch,66h,06h,1Ch,30h,60h,7Eh,00h
-    ; 51 '3'
+    ; 51 '3' is defined
     db 3Ch,66h,06h,1Ch,06h,66h,3Ch,00h
-    ; 52 '4'
+    ; 52 '4' is defined
     db 0Ch,1Ch,3Ch,6Ch,7Eh,0Ch,0Ch,00h
-    ; 53 '5'
+    ; 53 '5' is defined
     db 7Eh,60h,7Ch,06h,06h,66h,3Ch,00h
-    ; 54 '6'
+    ; 54 '6' is defined
     db 3Ch,60h,7Ch,66h,66h,66h,3Ch,00h
-    ; 55 '7'
+    ; 55 '7' is defined
     db 7Eh,06h,0Ch,18h,30h,30h,30h,00h
-    ; 56 '8'
+    ; 56 '8' is defined
     db 3Ch,66h,66h,3Ch,66h,66h,3Ch,00h
-    ; 57 '9'
+    ; 57 '9' is defined
     db 3Ch,66h,66h,3Eh,06h,0Ch,38h,00h
-    ; 58 ':'
+    ; 58 ':' is defined
     db 00h,18h,18h,00h,18h,18h,00h,00h
-    ; 59 ';'
+    ; 59 ';' is defined
     db 00h,18h,18h,00h,18h,18h,30h,00h
-    ; 60 '<'
+    ; 60 '<' is defined
     db 0Ch,18h,30h,60h,30h,18h,0Ch,00h
-    ; 61 '='
+    ; 61 '=' is defined
     db 00h,00h,7Eh,00h,7Eh,00h,00h,00h
-    ; 62 '>'
+    ; 62 '>' is defined
     db 30h,18h,0Ch,06h,0Ch,18h,30h,00h
-    ; 63 '?'
+    ; 63 '?' is defined
     db 3Ch,66h,06h,0Ch,18h,00h,18h,00h
-    ; 64 '@'
+    ; 64 '@' is defined
     db 3Ch,66h,6Eh,6Eh,60h,62h,3Ch,00h
-    ; 65 'A'
+    ; 65 'A' is defined
     db 18h,3Ch,66h,66h,7Eh,66h,66h,00h
-    ; 66 'B'
+    ; 66 'B' is defined
     db 7Ch,66h,66h,7Ch,66h,66h,7Ch,00h
-    ; 67 'C'
+    ; 67 'C' is defined
     db 3Ch,66h,60h,60h,60h,66h,3Ch,00h
-    ; 68 'D'
+    ; 68 'D' is defined
     db 78h,6Ch,66h,66h,66h,6Ch,78h,00h
-    ; 69 'E'
+    ; 69 'E' is defined
     db 7Eh,60h,60h,78h,60h,60h,7Eh,00h
-    ; 70 'F'
+    ; 70 'F' is defined
     db 7Eh,60h,60h,78h,60h,60h,60h,00h
-    ; 71 'G'
+    ; 71 'G' is defined
     db 3Ch,66h,60h,6Eh,66h,66h,3Eh,00h
-    ; 72 'H'
+    ; 72 'H' is defined
     db 66h,66h,66h,7Eh,66h,66h,66h,00h
-    ; 73 'I'
+    ; 73 'I' is defined
     db 3Ch,18h,18h,18h,18h,18h,3Ch,00h
-    ; 74 'J'
+    ; 74 'J' is defined
     db 1Eh,0Ch,0Ch,0Ch,0Ch,6Ch,38h,00h
-    ; 75 'K'
+    ; 75 'K' is defined
     db 66h,6Ch,78h,70h,78h,6Ch,66h,00h
-    ; 76 'L'
+    ; 76 'L' is defined
     db 60h,60h,60h,60h,60h,60h,7Eh,00h
-    ; 77 'M'
+    ; 77 'M' is defined
     db 63h,77h,7Fh,6Bh,63h,63h,63h,00h
-    ; 78 'N'
+    ; 78 'N' is defined
     db 66h,76h,7Eh,7Eh,6Eh,66h,66h,00h
-    ; 79 'O'
+    ; 79 'O' is defined
     db 3Ch,66h,66h,66h,66h,66h,3Ch,00h
-    ; 80 'P'
+    ; 80 'P' is defined
     db 7Ch,66h,66h,7Ch,60h,60h,60h,00h
-    ; 81 'Q'
+    ; 81 'Q' is defined
     db 3Ch,66h,66h,66h,6Ah,6Ch,36h,00h
-    ; 82 'R'
+    ; 82 'R' is defined
     db 7Ch,66h,66h,7Ch,6Ch,66h,66h,00h
-    ; 83 'S'
+    ; 83 'S' is defined
     db 3Ch,66h,60h,3Ch,06h,66h,3Ch,00h
-    ; 84 'T'
+    ; 84 'T' is defined
     db 7Eh,18h,18h,18h,18h,18h,18h,00h
-    ; 85 'U'
+    ; 85 'U' is defined
     db 66h,66h,66h,66h,66h,66h,3Ch,00h
-    ; 86 'V'
+    ; 86 'V' is defined
     db 66h,66h,66h,66h,66h,3Ch,18h,00h
-    ; 87 'W'
+    ; 87 'W' is defined
     db 63h,63h,63h,6Bh,7Fh,77h,63h,00h
-    ; 88 'X'
+    ; 88 'X' is defined
     db 66h,66h,3Ch,18h,3Ch,66h,66h,00h
-    ; 89 'Y'
+    ; 89 'Y' is defined
     db 66h,66h,66h,3Ch,18h,18h,18h,00h
-    ; 90 'Z'
+    ; 90 'Z' is defined
     db 7Eh,06h,0Ch,18h,30h,60h,7Eh,00h
-    ; 91 '['
+    ; 91 '[' is defined
     db 3Ch,30h,30h,30h,30h,30h,3Ch,00h
-    ; 92 '\'
+    ; 92 '\' is defined
     db 40h,60h,30h,18h,0Ch,06h,02h,00h
-    ; 93 ']'
+    ; 93 ']' is defined
     db 3Ch,0Ch,0Ch,0Ch,0Ch,0Ch,3Ch,00h
-    ; 94 '^'
+    ; 94 '^' is defined
     db 18h,3Ch,66h,00h,00h,00h,00h,00h
-    ; 95 '_'
+    ; 95 '_' is defined
     db 00h,00h,00h,00h,00h,00h,7Eh,00h
