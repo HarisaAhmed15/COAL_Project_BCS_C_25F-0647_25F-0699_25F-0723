@@ -5,16 +5,17 @@
 ; on-screen words, and the level map (each number is one kind of block).
 ; =============================================================================
 
-; -----------------------------------------------------------------------------
+; -----------------------------------
 ; Video & Frame Buffer Variables
-; -----------------------------------------------------------------------------
+; -----------------------------------
 frame_buf_seg       dw 0            ; Allocated segment for 64,000-byte off-screen buffer
 fb_allocated        db 0            ; 1 if allocated via DOS INT 21h AH=48h
 frames_passed       dw 0            ; Incremented every rendered frame (for anim/blink)
 
-; -----------------------------------------------------------------------------
+; ------------------------------------------------
+; These values help the game keep its keyboard and timer interrupts working.
 ; Interrupt & Timing Variables (Modules 7 & 8)
-; -----------------------------------------------------------------------------
+; ------------------------------------------------
 old_int09_off       dw 0
 old_int09_seg       dw 0
 old_int08_off       dw 0
@@ -30,18 +31,20 @@ key_state           times 128 db 0  ; 1 = key currently held, 0 = released
 key_pressed         times 128 db 0  ; Edge-triggered press flags (cleared each frame)
 
 ; -----------------------------------------------------------------------------
+; Sound effects are updated over time without stopping the game.
 ; PC Speaker Sound Effect Variables (Bonus - Timer Driven, Non-Blocking)
 ; -----------------------------------------------------------------------------
 sfx_timer           db 0            ; Remaining frames for active sound effect
-sfx_freq_step       dw 0            ; Per-frame frequency slide (signed)
+sfx_freq_step       dw 0            ; Per frame frequency slide (signed)
 sfx_cur_div         dw 0            ; Current PIT channel 2 divisor
 
 ; -----------------------------------------------------------------------------
+; These variables keep track of which screen or game phase is active.
 ; Game State Machine Variables (Module 14)
 ; -----------------------------------------------------------------------------
 game_state          db STATE_TITLE  ; Current state (0..8)
 menu_choice      db 0            ; 0 = START GAME, 1 = EXIT
-screen_countdown         dw 0            ; Countdown timer for timed states
+screen_countdown         dw 0            ; Countdown timer for timed state
 win_phase           db 0            ; 0 = sliding down flag, 1 = walking to castle
 death_is_pit        db 0            ; 1 if pit death (skip upward hop)
 
@@ -50,12 +53,12 @@ death_is_pit        db 0            ; 1 if pit death (skip upward hop)
 ; Position uses 16.8 fixed point (word int + byte frac) so world X reaches 960;
 ; velocities use signed 8.8 fixed point matching Appendix A.5.
 ; -----------------------------------------------------------------------------
-mario_pos_x          dw HERO_START_X ; World X whole pixels (0..944)
-mario_pos_x_part         db 0            ; World X fractional byte (0..255)
+mario_pos_x          dw HERO_START_X ; World X whole pixels. (0..944)
+mario_pos_x_part         db 0            ; World X fractional byte. (0..255)
 mario_pos_y          dw HERO_START_Y ; World Y whole pixels (top of sprite)
 mario_pos_y_part         db 0            ; World Y fractional byte (0..255)
 mario_speed_x             dw 0            ; Horizontal velocity (8.8 signed)
-mario_speed_y             dw 0            ; Vertical velocity (8.8 signed)
+mario_speed_y             dw 0            ; Vertical velocity. (8.8 signed)
 mario_old_feet_y    dw HERO_START_Y + HERO_SMALL_H ; Feet Y before vertical move
 mario_is_grounded      db 1            ; 1 = standing on solid tile
 mario_jump_used      db 0            ; 1 = Space must be released before next jump
@@ -85,11 +88,13 @@ lives_remaining         db START_LIVES  ; 0..99
 clock_left           dw START_TIME   ; 300 down to 0
 
 ; -----------------------------------------------------------------------------
+; Enemy details are stored here while they are active in the level.
 ; Active Enemy Table (Module 11 - 8 fixed-size 16-byte records = 128 bytes)
 ; -----------------------------------------------------------------------------
 enemy_table         times (MAX_ENEMIES * ENEMY_REC_SIZE) db 0
 
 ; -----------------------------------------------------------------------------
+; This record stores the mushroom's position and movement.
 ; Mushroom Power-Up Record (Module 12 - 1 active mushroom)
 ; -----------------------------------------------------------------------------
 mush_active         db 0            ; 1 = active on map
@@ -101,6 +106,7 @@ mush_vx             dw 0            ; 8.8 signed horizontal velocity
 mush_vy             dw 0            ; 8.8 signed vertical velocity
 
 ; -----------------------------------------------------------------------------
+; These records control the small score numbers shown during gameplay.
 ; Floating Score Pop-Ups (Bonus - 4 records of 8 bytes each)
 ; Layout: +0 active(b), +1 timer(b), +2 x_int(w), +4 y_int(w), +6 str_ptr(w)
 ; -----------------------------------------------------------------------------
@@ -124,6 +130,7 @@ enemy_spawn_tbl:
     db ENT_KOOPA,  45, 9            ; Koopa 2 (patrols near end stairs)
 
 ; -----------------------------------------------------------------------------
+; Text used by the menus and on-screen information is stored below.
 ; UI and HUD Text Strings (Zero-Terminated)
 ; -----------------------------------------------------------------------------
 str_hud_score       db 'SCORE', 0
@@ -237,6 +244,7 @@ level_map_orig:
     db  1, 1, 1, 1, 0, 0, 0, 1, 1, 1,  1, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 
 ; -----------------------------------------------------------------------------
+; The game updates this copy while keeping the original map unchanged.
 ; Working Copy of Level Map (Restored from level_map_orig via REP MOVSB)
 ; -----------------------------------------------------------------------------
 level_map_work      times LEVEL_MAP_BYTES db 0
